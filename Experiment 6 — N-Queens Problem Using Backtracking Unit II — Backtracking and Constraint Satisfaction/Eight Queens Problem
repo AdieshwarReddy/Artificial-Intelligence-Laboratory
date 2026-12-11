@@ -1,0 +1,34 @@
+Enter your choice: 2
+
+==================================================
+8-QUEENS PROBLEM RESULTS
+==================================================
+
+Chessboard Size: 8 x 8
+Number of Queens: 8
+Total Solutions: 92
+
+Solution 1
+------------------------------
+Q . . . . . . .
+. . . . Q . . .
+. . . . . . . Q
+. . . . . Q . .
+. . Q . . . . .
+. . . . . . Q .
+. Q . . . . . .
+. . . Q . . . .
+
+Column Representation: [0, 4, 7, 5, 2, 6, 1, 3]
+Valid Solution: True
+
+...
+
+Showing 5 of 92 solutions.
+All solutions are available in solutions.csv.
+
+Verification
+------------------------------
+All Recorded Solutions Valid: True
+Known Solution Count: 92
+Solution Count Verified: True
