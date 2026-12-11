@@ -1,0 +1,6 @@
+No external dependencies are required.
+cd 08_First_Order_Logic
+python FirstOrderLogic.py
+
+
+The program automatically demonstrates unification, derives new facts, executes predefined queries and allows custom queries.
