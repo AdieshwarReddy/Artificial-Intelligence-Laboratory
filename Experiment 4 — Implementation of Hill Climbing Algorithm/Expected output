@@ -1,0 +1,101 @@
+Experiment A — Single maximum
+
+============================================================
+HILL CLIMBING OPTIMIZATION ALGORITHM
+============================================================
+
+Search Domain: -10 to 20
+
+EXPERIMENT A: SINGLE MAXIMUM
+
+f(x) = -x^2 + 10x + 25
+
+=======================================================
+STEEPEST
+=======================================================
+
+Initial State: 0
+
+Search History
+----------------------------------------
+Iteration   State       Value
+0           0           25
+1           1           34
+2           2           41
+3           3           46
+4           4           49
+5           5           50
+
+Final State: 5
+
+Final Objective Value: 50
+
+Successful Moves: 5
+
+Objective Evaluations: 13
+
+Termination: No improving neighbor
+
+Exhaustive Verification
+
+Global Maximum State: 5
+
+Global Maximum Value: 50
+
+
+
+Experiment B — Local maximum problem
+EXPERIMENT B: MULTIPLE PEAKS
+
+=======================================================
+STEEPEST
+=======================================================
+
+Initial State: -8
+
+Search History
+----------------------------------------
+Iteration   State       Value
+0           -8          4
+1           -7          11
+2           -6          16
+3           -5          19
+4           -4          20
+
+Final State: -4
+
+Final Objective Value: 20
+
+Successful Moves: 4
+
+Objective Evaluations: 11
+
+Termination: No improving neighbor
+
+Global Maximum State: 5
+
+Global Maximum Value: 30
+
+Global Optimum Found: False
+
+Experiment C — Random restart
+
+EXPERIMENT C: RANDOM RESTART
+
+Number of Runs: 10
+
+Best State: 5
+
+Best Objective Value: 30
+
+Global Optimum Found: True
+
+============================================================
+EXPERIMENT SUMMARY
+============================================================
+
+Single Peak Maximum: 50
+
+Local Maximum: 20
+
+Random-Restart Best Value: 30
