@@ -1,0 +1,142 @@
+============================================================
+FIRST-ORDER LOGIC INFERENCE MECHANISM
+============================================================
+
+All 12 built-in assertions passed.
+
+============================================================
+UNIFICATION DEMONSTRATION
+============================================================
+
+Expression 1: Human(?x)
+Expression 2: Human(Socrates)
+
+Unification: Successful
+Substitution: {'?x': 'Socrates'}
+Unified Expression: Human(Socrates)
+
+Expression 1: Parent(?x, Sita)
+Expression 2: Parent(Ravi, ?y)
+
+Unification: Successful
+Substitution: {'?x': 'Ravi', '?y': 'Sita'}
+Unified Expression: Parent(Ravi, Sita)
+
+Expression 1: Human(Socrates)
+Expression 2: Human(Plato)
+
+Unification: Failed
+
+Expression 1: Parent(?x, ?x)
+Expression 2: Parent(Ravi, Sita)
+
+Unification: Failed
+
+INITIAL FACTS
+---------------------------------------------
+
+Human(Plato)
+Human(Socrates)
+Parent(Arjun, Meera)
+Parent(Ravi, Sita)
+Parent(Sita, Arjun)
+Student(Arjun)
+Studies(Arjun, AI)
+
+INFERENCE RULES
+---------------------------------------------
+
+Rule 1: Human(?x) -> Mortal(?x)
+
+Rule 2: Parent(?x, ?y) AND Parent(?y, ?z)
+        -> Grandparent(?x, ?z)
+
+Rule 3: Parent(?x, ?y)
+        -> Ancestor(?x, ?y)
+
+Rule 4: Parent(?x, ?y) AND Ancestor(?y, ?z)
+        -> Ancestor(?x, ?z)
+
+Rule 5: Student(?x) AND Studies(?x, AI)
+        -> AIStudent(?x)
+
+
+Round: 1
+Rule: Human implies Mortal
+Supporting Facts: Human(Socrates)
+Substitution: {'?x': 'Socrates'}
+Derived Fact: Mortal(Socrates)
+
+Round: 1
+Rule: Grandparent Rule
+Supporting Facts: Parent(Ravi, Sita), Parent(Sita, Arjun)
+Substitution: {'?x': 'Ravi', '?y': 'Sita', '?z': 'Arjun'}
+Derived Fact: Grandparent(Ravi, Arjun)
+
+Round: 3
+Rule: Recursive Ancestor Rule
+Supporting Facts: Parent(Ravi, Sita), Ancestor(Sita, Meera)
+Substitution: {'?x': 'Ravi', '?y': 'Sita', '?z': 'Meera'}
+Derived Fact: Ancestor(Ravi, Meera)
+
+
+
+Final knowledge base
+
+AIStudent(Arjun)
+
+Ancestor(Arjun, Meera)
+Ancestor(Ravi, Arjun)
+Ancestor(Ravi, Meera)
+Ancestor(Ravi, Sita)
+Ancestor(Sita, Arjun)
+Ancestor(Sita, Meera)
+
+Grandparent(Ravi, Arjun)
+Grandparent(Sita, Meera)
+
+Human(Plato)
+Human(Socrates)
+
+Mortal(Plato)
+Mortal(Socrates)
+
+Parent(Arjun, Meera)
+Parent(Ravi, Sita)
+Parent(Sita, Arjun)
+
+Student(Arjun)
+Studies(Arjun, AI)
+
+
+Query results
+Query: Mortal(Socrates)
+Result: Entailed
+Number of Matches: 1
+Matching Fact: Mortal(Socrates)
+
+Query: Mortal(?x)
+Result: Entailed
+Number of Matches: 2
+
+Matching Fact: Mortal(Plato)
+Bindings: {'?x': 'Plato'}
+
+Matching Fact: Mortal(Socrates)
+Bindings: {'?x': 'Socrates'}
+
+Query: Ancestor(Ravi, ?x)
+Result: Entailed
+Number of Matches: 3
+
+Matching Fact: Ancestor(Ravi, Arjun)
+Bindings: {'?x': 'Arjun'}
+
+Matching Fact: Ancestor(Ravi, Meera)
+Bindings: {'?x': 'Meera'}
+
+Matching Fact: Ancestor(Ravi, Sita)
+Bindings: {'?x': 'Sita'}
+
+Query: Mortal(Ravi)
+Result: Not entailed by the knowledge base.
