@@ -1,0 +1,241 @@
+## Experiment 9: First-Order Logic Representing Forward Chaining
+
+**Q1. What is Forward Chaining?**
+
+Ans: A data-driven inference technique that starts with known facts and applies rules to derive new facts.
+
+**Q2. Why is Forward Chaining called data-driven inference?**
+
+Ans: Because reasoning begins with available data rather than a specific goal.
+
+**Q3. What is the starting point of Forward Chaining?**
+
+Ans: The initial facts stored in the knowledge base.
+
+**Q4. What is the objective of Forward Chaining?**
+
+Ans: To derive logical conclusions by applying inference rules to known facts.
+
+**Q5. What is an inference engine?**
+
+Ans: A component that applies logical rules to existing knowledge to derive conclusions.
+
+**Q6. What is a knowledge base?**
+
+Ans: A collection of facts and rules representing knowledge about a domain.
+
+**Q7. What is working memory?**
+
+Ans: The storage containing currently known and newly derived facts.
+
+**Q8. What is a rule base?**
+
+Ans: A collection of inference rules used by an inference engine.
+
+**Q9. What is an inference rule?**
+
+Ans: A logical statement specifying how a conclusion follows from premises.
+
+**Q10. What is rule firing?**
+
+Ans: Applying an inference rule when all its premises are satisfied.
+
+**Q11. What is a premise?**
+
+Ans: A condition or statement used to establish a logical conclusion.
+
+**Q12. What is a conclusion?**
+
+Ans: A statement derived from satisfied premises.
+
+**Q13. What is the antecedent of a rule?**
+
+Ans: The condition or collection of premises appearing before the implication.
+
+**Q14. What is the consequent of a rule?**
+
+Ans: The conclusion appearing after the implication.
+
+**Q15. What is Modus Ponens?**
+
+Ans: An inference rule that derives Q from P and P -> Q.
+
+**Q16. What is Generalized Modus Ponens?**
+
+Ans: An extension of Modus Ponens that uses substitutions to match First-Order Logic premises and derive conclusions.
+
+**Q17. What is a substitution?**
+
+Ans: A mapping that replaces variables with terms.
+
+**Q18. What is predicate matching?**
+
+Ans: Comparing a predicate pattern with a fact to identify compatible arguments and variable bindings.
+
+**Q19. What is unification?**
+
+Ans: Finding a substitution that makes two logical expressions identical.
+
+**Q20. Does this implementation support general unification?**
+
+Ans: No. It uses restricted matching between predicate patterns and ground facts.
+
+**Q21. What is a ground fact?**
+
+Ans: A fact containing no variables.
+
+**Q22. What is a variable binding?**
+
+Ans: An association between a variable and its assigned term.
+
+**Q23. Why must variable bindings remain consistent?**
+
+Ans: Because repeated occurrences of a variable must represent the same term within a rule application.
+
+**Q24. What is a Horn clause?**
+
+Ans: A clause containing at most one positive literal.
+
+**Q25. What is a definite Horn clause?**
+
+Ans: A Horn clause containing exactly one positive literal.
+
+**Q26. Which type of rules is used in this experiment?**
+
+Ans: Function-free positive definite Horn rules.
+
+**Q27. What is a safe rule?**
+
+Ans: In this implementation, a rule in which every variable in the conclusion also appears in a premise.
+
+**Q28. What is a fixed point?**
+
+Ans: A state in which applying inference rules produces no additional facts.
+
+**Q29. When does Forward Chaining terminate?**
+
+Ans: It can terminate when the goal is established or when no new facts can be derived.
+
+**Q30. Why does this implementation continue after deriving the goal?**
+
+Ans: To compute the full closure of the knowledge base for multiple queries.
+
+**Q31. What is knowledge base closure?**
+
+Ans: The collection of initial facts and all ground facts derivable using the supported inference rules.
+
+**Q32. What is monotonic reasoning?**
+
+Ans: Reasoning in which adding knowledge does not invalidate previously established logical consequences.
+
+**Q33. Is Forward Chaining monotonic for positive definite rules?**
+
+Ans: Yes. Derived facts are added without removing previously established facts.
+
+**Q34. How are duplicate facts prevented?**
+
+Ans: By storing facts in Python sets and checking whether a conclusion already exists.
+
+**Q35. Why is duplicate prevention important?**
+
+Ans: It avoids redundant storage and helps ensure termination.
+
+**Q36. What is a recursive inference rule?**
+
+Ans: A rule whose conclusion predicate is referenced directly or indirectly in its premises.
+
+**Q37. Give an example of a recursive rule.**
+
+Ans: Parent(x, y) AND Ancestor(y, z) -> Ancestor(x, z).
+
+**Q38. Can Forward Chaining handle recursive rules?**
+
+Ans: Yes, provided the inference process is appropriately implemented.
+
+**Q39. Why does this implementation terminate for cyclic rules?**
+
+Ans: Only finitely many ground facts are possible, and duplicate facts are never added.
+
+**Q40. Does general First-Order Logic inference always terminate?**
+
+Ans: No. General First-Order Logic entailment is undecidable.
+
+**Q41. What is Backward Chaining?**
+
+Ans: A goal-driven inference technique that searches for facts and rules supporting a query.
+
+**Q42. What is the main difference between Forward and Backward Chaining?**
+
+Ans: Forward Chaining starts with facts, while Backward Chaining starts with a goal.
+
+**Q43. When is Forward Chaining useful?**
+
+Ans: When available facts may lead to multiple conclusions or when new data must trigger automatic reasoning.
+
+**Q44. When is Backward Chaining useful?**
+
+Ans: When a specific query must be answered without necessarily deriving every possible fact.
+
+**Q45. What is soundness in Forward Chaining?**
+
+Ans: Every derived conclusion logically follows from the facts and inference rules.
+
+**Q46. Is exhaustive Forward Chaining complete for definite Horn ground queries?**
+
+Ans: Yes, for the finite function-free definite Horn fragment supported by this implementation.
+
+**Q47. What is the open-world assumption?**
+
+Ans: Failure to establish a fact does not automatically establish that the fact is false.
+
+**Q48. What is the classical example used in this experiment?**
+
+Ans: The fictional criminal inference problem involving West, Nono and missile sales.
+
+**Q49. What are the initial facts in the example?**
+
+Ans: American(West), Missile(M1), Owns(Nono, M1) and Enemy(Nono, America).
+
+**Q50. Which rule derives Weapon(M1)?**
+
+Ans: Missile(x) -> Weapon(x).
+
+**Q51. Which rule derives Hostile(Nono)?**
+
+Ans: Enemy(x, America) -> Hostile(x).
+
+**Q52. Which rule derives Sells(West, M1, Nono)?**
+
+Ans: Missile(x) AND Owns(Nono, x) -> Sells(West, x, Nono).
+
+**Q53. What is the final goal of the example?**
+
+Ans: Criminal(West).
+
+**Q54. How many new facts are derived in the first inference round?**
+
+Ans: Three.
+
+**Q55. How many new facts are derived in the second inference round?**
+
+Ans: One.
+
+**Q56. How many total facts are present in the final knowledge base?**
+
+Ans: Eight.
+
+**Q57. What is an inference trace?**
+
+Ans: A record of applied rules, supporting facts, substitutions and derived conclusions.
+
+**Q58. What is the purpose of predicate indexing?**
+
+Ans: To reduce unnecessary matching by selecting facts with compatible predicate names and arities.
+
+**Q59. What are the applications of Forward Chaining?**
+
+Ans: Expert systems, business rule engines, automated reasoning, intelligent monitoring, knowledge graphs and decision-support systems.
+
+**Q60. What is the main objective of this experiment?**
+
+Ans: To implement First-Order Logic Forward Chaining, derive new facts, verify logical conclusions and explain the inference process.
