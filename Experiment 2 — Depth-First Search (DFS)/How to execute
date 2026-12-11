@@ -1,0 +1,5 @@
+cd 02_Depth_First_Search
+
+python DepthFirstSearch.py
+
+No external libraries are required.
