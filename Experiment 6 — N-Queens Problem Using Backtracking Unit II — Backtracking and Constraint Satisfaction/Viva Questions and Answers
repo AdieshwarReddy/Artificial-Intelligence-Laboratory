@@ -1,0 +1,241 @@
+## Experiment 6: N-Queens Problem Using Backtracking
+
+**Q1. What is the N-Queens Problem?**
+
+Ans: Placing N queens on an N x N chessboard such that no two queens attack each other.
+
+**Q2. Which algorithm is commonly used to solve N-Queens?**
+
+Ans: Backtracking.
+
+**Q3. What is backtracking?**
+
+Ans: A systematic search technique that reverses unsuccessful decisions and explores alternative choices.
+
+**Q4. Which category of AI problems does N-Queens belong to?**
+
+Ans: Constraint Satisfaction Problems.
+
+**Q5. What are the three main constraints of N-Queens?**
+
+Ans: No two queens may share the same row, column or diagonal.
+
+**Q6. How does a queen move on a chessboard?**
+
+Ans: Horizontally, vertically and diagonally.
+
+**Q7. What is the initial state of N-Queens?**
+
+Ans: An empty chessboard.
+
+**Q8. What is the goal state?**
+
+Ans: A chessboard containing N queens without any attacking pairs.
+
+**Q9. What is a state space?**
+
+Ans: The collection of possible configurations that may be explored while solving a problem.
+
+**Q10. What is a state-space tree?**
+
+Ans: A tree representing possible states and decisions during a search.
+
+**Q11. What does each level of the N-Queens search tree represent?**
+
+Ans: Placement of a queen in the next row.
+
+**Q12. What is a promising node?**
+
+Ans: A partial solution that satisfies the constraints checked so far and has not been ruled out.
+
+**Q13. What is a non-promising node?**
+
+Ans: A state that violates constraints or cannot lead to a valid solution.
+
+**Q14. What is pruning?**
+
+Ans: Eliminating search branches that cannot produce valid solutions.
+
+**Q15. Why is pruning important?**
+
+Ans: It reduces unnecessary computation by rejecting invalid partial solutions early.
+
+**Q16. Does backtracking use recursion?**
+
+Ans: It is commonly implemented using recursion, although iterative implementations are possible.
+
+**Q17. What is the base condition in this implementation?**
+
+Ans: The current row equals N, meaning all queens have been placed.
+
+**Q18. Why is one queen placed in each row?**
+
+Ans: To automatically prevent row conflicts and simplify the search.
+
+**Q19. How are column conflicts detected?**
+
+Ans: By checking whether the selected column is already occupied.
+
+**Q20. How are diagonal conflicts detected?**
+
+Ans: By comparing diagonal identifiers or absolute differences between row and column positions.
+
+**Q21. What is the mathematical condition for a diagonal conflict?**
+
+Ans: abs(row1 - row2) = abs(column1 - column2).
+
+**Q22. What identifies a main diagonal?**
+
+Ans: The value row - column.
+
+**Q23. What identifies an anti-diagonal?**
+
+Ans: The value row + column.
+
+**Q24. Why are Python sets used?**
+
+Ans: They support efficient membership checking, insertion and removal.
+
+**Q25. What is the average time complexity of Python set membership checking?**
+
+Ans: O(1).
+
+**Q26. What is the purpose of the positions list?**
+
+Ans: It stores the column occupied by the queen in each row.
+
+**Q27. Why is the positions list initialized with -1?**
+
+Ans: To indicate that no queen has been assigned to those rows.
+
+**Q28. What happens after a queen is placed?**
+
+Ans: Its column and diagonals are marked as occupied, and the algorithm explores the next row.
+
+**Q29. What happens when a placement fails?**
+
+Ans: The algorithm removes the previous queen and explores another candidate position.
+
+**Q30. Why are occupied identifiers removed during backtracking?**
+
+Ans: To restore the previous state before exploring alternative assignments.
+
+**Q31. Why is positions.copy() used?**
+
+Ans: To store an independent solution that is not modified by later backtracking.
+
+**Q32. How many solutions exist for N = 1?**
+
+Ans: One.
+
+**Q33. How many solutions exist for N = 2?**
+
+Ans: Zero.
+
+**Q34. How many solutions exist for N = 3?**
+
+Ans: Zero.
+
+**Q35. How many solutions exist for N = 4?**
+
+Ans: Two.
+
+**Q36. How many solutions exist for N = 5?**
+
+Ans: Ten.
+
+**Q37. How many solutions exist for N = 6?**
+
+Ans: Four.
+
+**Q38. How many solutions exist for N = 7?**
+
+Ans: Forty.
+
+**Q39. How many solutions exist for N = 8?**
+
+Ans: Ninety-two, counting rotated and reflected arrangements separately.
+
+**Q40. What is the smallest board size greater than one that has a solution?**
+
+Ans: N = 4.
+
+**Q41. Does every N greater than or equal to four have a solution?**
+
+Ans: Yes.
+
+**Q42. What is a fundamental solution?**
+
+Ans: A representative arrangement that treats rotations and reflections of the same arrangement as equivalent.
+
+**Q43. How many fundamental solutions exist for the eight-queens problem?**
+
+Ans: Twelve.
+
+**Q44. Does this program remove symmetric solutions?**
+
+Ans: No. It counts distinct board arrangements separately.
+
+**Q45. What is an example of a valid four-queens solution?**
+
+Ans: [1, 3, 0, 2] using zero-based column indexing.
+
+**Q46. What is the corresponding one-based representation?**
+
+Ans: [2, 4, 1, 3].
+
+**Q47. What is the upper bound on complete candidate permutations?**
+
+Ans: N factorial.
+
+**Q48. What is the conservative search time complexity of this implementation?**
+
+Ans: O(N * N!), because it scans N candidate columns at each nonterminal search node.
+
+**Q49. What is the auxiliary space complexity excluding stored solutions?**
+
+Ans: O(N).
+
+**Q50. What is the space required to store S solutions?**
+
+Ans: O(S * N).
+
+**Q51. What is the difference between brute force and backtracking?**
+
+Ans: Backtracking rejects invalid partial solutions early instead of necessarily generating every complete candidate.
+
+**Q52. Is backtracking related to Depth-First Search?**
+
+Ans: Yes. Recursive backtracking explores decision branches in depth-first order.
+
+**Q53. Is N-Queens an optimization problem or a feasibility problem?**
+
+Ans: Its standard formulation is a constraint satisfaction or feasibility problem.
+
+**Q54. Can the algorithm stop after finding the first solution?**
+
+Ans: Yes. It can be modified to return immediately after finding a valid arrangement.
+
+**Q55. Why does this implementation continue after finding a solution?**
+
+Ans: To enumerate and count all valid arrangements.
+
+**Q56. What is the purpose of verify_solution()?**
+
+Ans: To independently check that queen positions are valid and no two queens attack each other.
+
+**Q57. Which library is used for chessboard visualization?**
+
+Ans: Matplotlib.
+
+**Q58. What are the applications of backtracking?**
+
+Ans: N-Queens, Sudoku, graph coloring, maze solving, scheduling and combinatorial search.
+
+**Q59. What are the limitations of backtracking?**
+
+Ans: Large search spaces may require substantial computation, and recursive implementations have depth limits.
+
+**Q60. What is the main objective of this experiment?**
+
+Ans: To solve the N-Queens Problem using backtracking, apply constraint checking, enumerate valid solutions and understand state-space pruning.
