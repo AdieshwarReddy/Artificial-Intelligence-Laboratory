@@ -1,0 +1,12 @@
+Install the required library if it is not already installed.
+pip install matplotlib
+
+
+Navigate to the experiment folder and execute the program.
+cd 04_Hill_Climbing
+
+python HillClimbing.py
+
+
+Alternatively, install all repository dependencies from the root folder.
+pip install -r requirements.txt
