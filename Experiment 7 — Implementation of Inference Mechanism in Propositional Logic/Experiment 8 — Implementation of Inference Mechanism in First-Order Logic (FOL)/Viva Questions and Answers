@@ -1,0 +1,241 @@
+## Experiment 8: Inference Mechanism in First-Order Logic
+
+**Q1. What is First-Order Logic?**
+
+Ans: A formal logical language used to represent objects, properties, relationships and quantified statements.
+
+**Q2. What is the full form of FOL?**
+
+Ans: First-Order Logic.
+
+**Q3. What is another name for First-Order Logic?**
+
+Ans: First-Order Predicate Logic.
+
+**Q4. Why is First-Order Logic used in Artificial Intelligence?**
+
+Ans: To represent structured knowledge and derive logical conclusions about objects and their relationships.
+
+**Q5. What are the main components of First-Order Logic?**
+
+Ans: Constants, variables, predicates, functions, logical connectives and quantifiers.
+
+**Q6. What is a constant?**
+
+Ans: A symbol representing a particular object in a logical interpretation.
+
+**Q7. Give an example of a constant.**
+
+Ans: Socrates, Ravi or Sita.
+
+**Q8. What is a variable?**
+
+Ans: A symbol that can represent an object from the domain of discourse.
+
+**Q9. What is a predicate?**
+
+Ans: A logical symbol representing a property or relationship.
+
+**Q10. Give an example of a predicate.**
+
+Ans: Human(Socrates).
+
+**Q11. What is a unary predicate?**
+
+Ans: A predicate containing one argument, such as Human(x).
+
+**Q12. What is a binary predicate?**
+
+Ans: A predicate containing two arguments, such as Parent(x, y).
+
+**Q13. What is predicate arity?**
+
+Ans: The number of arguments accepted by a predicate.
+
+**Q14. What is a function in First-Order Logic?**
+
+Ans: A mapping from one or more domain objects to another domain object.
+
+**Q15. What is a term?**
+
+Ans: A constant, variable or function expression representing an object.
+
+**Q16. What is an atomic formula?**
+
+Ans: A predicate applied to terms without additional logical connectives.
+
+**Q17. What is a quantifier?**
+
+Ans: A logical operator specifying how a statement applies to objects in a domain.
+
+**Q18. What are the two main quantifiers?**
+
+Ans: Universal quantifier and existential quantifier.
+
+**Q19. What is a universal quantifier?**
+
+Ans: A quantifier indicating that a statement holds for every object in the domain.
+
+**Q20. What is an existential quantifier?**
+
+Ans: A quantifier indicating that a statement holds for at least one object in the domain.
+
+**Q21. How is "All humans are mortal" represented in FOL?**
+
+Ans: For all x, Human(x) -> Mortal(x).
+
+**Q22. How is "Some humans are students" represented in FOL?**
+
+Ans: There exists x such that Human(x) AND Student(x).
+
+**Q23. What is a free variable?**
+
+Ans: A variable whose occurrence is not bound by a quantifier.
+
+**Q24. What is a bound variable?**
+
+Ans: A variable whose occurrence is within the scope of a corresponding quantifier.
+
+**Q25. What is a ground predicate?**
+
+Ans: A predicate expression containing no variables.
+
+**Q26. What is a knowledge base?**
+
+Ans: A collection of logical facts and rules representing knowledge.
+
+**Q27. What is a fact?**
+
+Ans: A statement asserted as true in a knowledge base.
+
+**Q28. What is an inference rule?**
+
+Ans: A logical rule that permits conclusions to be derived from premises.
+
+**Q29. What is inference?**
+
+Ans: The process of deriving conclusions from existing facts and rules.
+
+**Q30. What is substitution?**
+
+Ans: Replacing variables with terms in a logical expression.
+
+**Q31. What is unification?**
+
+Ans: Finding a substitution that makes two logical expressions identical.
+
+**Q32. What is a unifier?**
+
+Ans: A substitution that makes two expressions identical.
+
+**Q33. What is the full form of MGU?**
+
+Ans: Most General Unifier.
+
+**Q34. What is a Most General Unifier?**
+
+Ans: A unifier that imposes no unnecessary substitutions and from which other unifiers can be obtained.
+
+**Q35. Unify Human(x) and Human(Socrates).**
+
+Ans: The substitution is {x: Socrates}.
+
+**Q36. Can Human(Socrates) and Human(Plato) be syntactically unified?**
+
+Ans: No, because they contain different constant symbols.
+
+**Q37. Can Parent(x, x) and Parent(Ravi, Sita) be unified?**
+
+Ans: No, because x cannot be substituted with both distinct constant symbols simultaneously.
+
+**Q38. What is the occurs check?**
+
+Ans: A unification check preventing a variable from being bound to a term containing that same variable.
+
+**Q39. Why is a full occurs check unnecessary in this implementation?**
+
+Ans: Because only simple constants and variables are supported, with no nested function terms.
+
+**Q40. What is Generalized Modus Ponens?**
+
+Ans: An inference rule that uses substitutions to match logical premises and derive a corresponding conclusion.
+
+**Q41. What is a Horn clause?**
+
+Ans: A clause containing at most one positive literal.
+
+**Q42. What is a definite clause?**
+
+Ans: A Horn clause containing exactly one positive literal.
+
+**Q43. What is forward chaining?**
+
+Ans: A data-driven inference technique that derives conclusions by repeatedly applying rules to known facts.
+
+**Q44. What is backward chaining?**
+
+Ans: A goal-driven inference technique that searches backward from a query to supporting facts and rules.
+
+**Q45. What is the difference between forward and backward chaining?**
+
+Ans: Forward chaining starts with facts, while backward chaining starts with a goal.
+
+**Q46. What is a recursive inference rule?**
+
+Ans: A rule that refers to its own conclusion predicate, directly or indirectly, in its premises.
+
+**Q47. Give an example of a recursive inference rule.**
+
+Ans: Parent(x, y) AND Ancestor(y, z) -> Ancestor(x, z).
+
+**Q48. What is the open-world assumption?**
+
+Ans: The absence of proof for a statement does not automatically establish that the statement is false.
+
+**Q49. What is the closed-world assumption?**
+
+Ans: An assumption under which statements that cannot be established as true are treated as false within the relevant system.
+
+**Q50. What is soundness in logical inference?**
+
+Ans: Every derived conclusion logically follows from the premises.
+
+**Q51. What is completeness in logical inference?**
+
+Ans: Every logically entailed conclusion within the supported logical system can be derived or recognized.
+
+**Q52. Does general First-Order Logic inference always terminate?**
+
+Ans: No. General First-Order Logic entailment is undecidable.
+
+**Q53. Why does the inference process in this experiment terminate?**
+
+Ans: It uses a finite set of constants, function-free predicates and safe definite rules, allowing only finitely many ground facts.
+
+**Q54. Why are Python sets used to store facts?**
+
+Ans: To prevent duplicate facts and support efficient membership checking.
+
+**Q55. What is the purpose of the unify() function?**
+
+Ans: To find a compatible substitution between two predicate expressions.
+
+**Q56. What is the purpose of the substitute() function?**
+
+Ans: To apply variable bindings to a predicate.
+
+**Q57. What is the purpose of match_premises()?**
+
+Ans: To find consistent substitutions satisfying all premises of an inference rule.
+
+**Q58. What are the applications of First-Order Logic?**
+
+Ans: Expert systems, automated theorem proving, knowledge representation, semantic reasoning and intelligent agents.
+
+**Q59. What is the difference between propositional logic and First-Order Logic?**
+
+Ans: Propositional logic represents whole statements, while First-Order Logic additionally represents objects, properties, relationships, variables and quantifiers.
+
+**Q60. What is the main objective of this experiment?**
+
+Ans: To implement a restricted First-Order Logic inference mechanism and demonstrate predicates, substitution, unification, generalized Modus Ponens and knowledge-based query processing.
