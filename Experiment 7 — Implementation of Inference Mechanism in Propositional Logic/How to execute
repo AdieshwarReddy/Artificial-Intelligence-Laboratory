@@ -1,0 +1,6 @@
+No external dependencies are required.
+cd 07_Propositional_Logic
+python PropositionalLogic.py
+
+
+The program automatically executes all demonstrations and built-in assertions.
