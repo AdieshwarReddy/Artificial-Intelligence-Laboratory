@@ -1,0 +1,7 @@
+Open the terminal inside your repository.
+cd 03_A_Star_TSP
+
+python AStarTSP.py
+
+
+No external Python libraries are required.
