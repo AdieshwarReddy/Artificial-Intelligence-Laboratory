@@ -1,0 +1,62 @@
+==================================================
+N-QUEENS USING BACKTRACKING
+==================================================
+
+1. Solve 4-Queens Problem
+2. Solve 8-Queens Problem
+3. Enter Custom Board Size
+4. Compare Solution Counts (N = 1 to 8)
+5. Exit
+
+Enter your choice: 1
+
+==================================================
+4-QUEENS PROBLEM RESULTS
+==================================================
+
+Chessboard Size: 4 x 4
+Number of Queens: 4
+Total Solutions: 2
+
+Solution 1
+------------------------------
+. Q . .
+. . . Q
+Q . . .
+. . Q .
+
+Column Representation: [1, 3, 0, 2]
+Valid Solution: True
+
+Solution 2
+------------------------------
+. . Q .
+Q . . .
+. . . Q
+. Q . .
+
+Column Representation: [2, 0, 3, 1]
+Valid Solution: True
+
+First Solution Coordinates
+------------------------------
+Queen 1: Row 1, Column 2
+Queen 2: Row 2, Column 4
+Queen 3: Row 3, Column 1
+Queen 4: Row 4, Column 3
+
+Search Statistics
+------------------------------
+Recursive Calls: 17
+Positions Checked: 60
+Conflicts Rejected: 44
+Queens Placed: 16
+Queens Removed: 16
+
+Execution Time: [Measured during execution]
+
+Verification
+------------------------------
+All Recorded Solutions Valid: True
+Known Solution Count: 2
+Solution Count Verified: True
