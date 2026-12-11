@@ -1,0 +1,241 @@
+## Experiment 7: Inference Mechanism in Propositional Logic
+
+**Q1. What is propositional logic?**
+
+Ans: A formal system of logic that represents statements using propositions and logical connectives.
+
+**Q2. What is a proposition?**
+
+Ans: A declarative statement that has either a true or false truth value.
+
+**Q3. Give an example of a proposition.**
+
+Ans: The statement "It is raining" is a proposition.
+
+**Q4. What are the possible truth values in classical propositional logic?**
+
+Ans: True and False.
+
+**Q5. Is a question a proposition?**
+
+Ans: No. A question does not directly have a true or false truth value.
+
+**Q6. What is an atomic proposition?**
+
+Ans: A proposition that is treated as an indivisible logical statement.
+
+**Q7. What is a compound proposition?**
+
+Ans: A logical expression formed by combining propositions using logical connectives.
+
+**Q8. What are the main logical connectives?**
+
+Ans: Negation, conjunction, disjunction, implication and biconditional.
+
+**Q9. What is negation?**
+
+Ans: A logical operation that reverses the truth value of a proposition.
+
+**Q10. What is conjunction?**
+
+Ans: A logical operation that is true only when both operands are true.
+
+**Q11. What is disjunction?**
+
+Ans: A logical operation that is true when at least one operand is true.
+
+**Q12. What is implication?**
+
+Ans: A logical connective representing the statement "If P, then Q."
+
+**Q13. When is an implication false?**
+
+Ans: When the antecedent is true and the consequent is false.
+
+**Q14. What is the equivalent expression for P -> Q?**
+
+Ans: NOT P OR Q.
+
+**Q15. What is a biconditional?**
+
+Ans: A logical connective that is true when both operands have the same truth value.
+
+**Q16. What is a truth table?**
+
+Ans: A table displaying the truth values of a logical expression for all possible assignments.
+
+**Q17. How many truth assignments exist for N propositional variables?**
+
+Ans: 2^N.
+
+**Q18. How many truth assignments exist for three variables?**
+
+Ans: Eight.
+
+**Q19. What is a knowledge base?**
+
+Ans: A collection of facts and logical sentences representing knowledge about a domain.
+
+**Q20. What is inference?**
+
+Ans: The process of deriving logical conclusions from existing facts and premises.
+
+**Q21. What is an inference mechanism?**
+
+Ans: A systematic procedure for determining or deriving conclusions from a knowledge base.
+
+**Q22. What is logical entailment?**
+
+Ans: A relationship in which a conclusion is true in every model satisfying the premises.
+
+**Q23. How is logical entailment represented?**
+
+Ans: KB |= Alpha, meaning the knowledge base entails Alpha.
+
+**Q24. What is a model in propositional logic?**
+
+Ans: An assignment of truth values to propositional variables.
+
+**Q25. What is a satisfying model?**
+
+Ans: A model in which a given logical expression or knowledge base is true.
+
+**Q26. What is Modus Ponens?**
+
+Ans: An inference rule that derives Q from P and P -> Q.
+
+**Q27. What is Modus Tollens?**
+
+Ans: An inference rule that derives NOT P from P -> Q and NOT Q.
+
+**Q28. What is Hypothetical Syllogism?**
+
+Ans: An inference rule that derives P -> R from P -> Q and Q -> R.
+
+**Q29. What is Disjunctive Syllogism?**
+
+Ans: An inference rule that derives Q from P OR Q and NOT P.
+
+**Q30. What is Conjunction Introduction?**
+
+Ans: An inference rule that derives P AND Q from P and Q.
+
+**Q31. What is Conjunction Elimination?**
+
+Ans: An inference rule that derives an individual conjunct from a conjunction.
+
+**Q32. What is resolution?**
+
+Ans: An inference rule that combines clauses containing complementary literals to derive a new clause.
+
+**Q33. What is a literal?**
+
+Ans: A propositional variable or its negation.
+
+**Q34. What is a clause?**
+
+Ans: A disjunction of literals.
+
+**Q35. What is Conjunctive Normal Form?**
+
+Ans: A logical expression represented as a conjunction of clauses.
+
+**Q36. What is Disjunctive Normal Form?**
+
+Ans: A logical expression represented as a disjunction of conjunctions of literals.
+
+**Q37. What is a tautology?**
+
+Ans: A logical expression that is true under every possible truth assignment.
+
+**Q38. Give an example of a tautology.**
+
+Ans: P OR NOT P.
+
+**Q39. What is a contradiction?**
+
+Ans: A logical expression that is false under every possible truth assignment.
+
+**Q40. Give an example of a contradiction.**
+
+Ans: P AND NOT P.
+
+**Q41. What is a contingency?**
+
+Ans: A logical expression that is true under some assignments and false under others.
+
+**Q42. What is satisfiability?**
+
+Ans: The existence of at least one truth assignment that makes a logical expression true.
+
+**Q43. What is an inconsistent knowledge base?**
+
+Ans: A knowledge base for which no truth assignment satisfies every sentence.
+
+**Q44. What is the principle of explosion?**
+
+Ans: In classical logic, any proposition follows logically from contradictory premises.
+
+**Q45. What is soundness?**
+
+Ans: The property that every conclusion derived by an inference mechanism logically follows from its premises.
+
+**Q46. What is completeness?**
+
+Ans: The property that every logically entailed conclusion can be derived or recognized by the inference mechanism.
+
+**Q47. Is truth-table entailment checking sound and complete?**
+
+Ans: Yes, for finite propositional logic.
+
+**Q48. What is a counterexample in logical inference?**
+
+Ans: A model in which all premises are true but the proposed conclusion is false.
+
+**Q49. What is affirming the consequent?**
+
+Ans: The invalid inference that derives P from P -> Q and Q.
+
+**Q50. What is denying the antecedent?**
+
+Ans: The invalid inference that derives NOT Q from P -> Q and NOT P.
+
+**Q51. State De Morgan's laws.**
+
+Ans: NOT(P AND Q) = NOT P OR NOT Q, and NOT(P OR Q) = NOT P AND NOT Q.
+
+**Q52. What is double negation?**
+
+Ans: The logical equivalence NOT(NOT P) = P.
+
+**Q53. What is contraposition?**
+
+Ans: The logical equivalence between P -> Q and NOT Q -> NOT P.
+
+**Q54. What is the time complexity of truth-table inference?**
+
+Ans: O(2^N * L), where N is the number of variables and L is the total expression size.
+
+**Q55. Which Python module generates truth assignments in this experiment?**
+
+Ans: The itertools module using the product() function.
+
+**Q56. What is the purpose of the evaluate() function?**
+
+Ans: To calculate the truth value of a logical expression under a given model.
+
+**Q57. What is the purpose of check_entailment()?**
+
+Ans: To determine whether the query is true in every model satisfying the knowledge base.
+
+**Q58. What are the limitations of propositional logic?**
+
+Ans: Limited expressiveness, absence of quantifiers and exponential truth-table inference complexity.
+
+**Q59. What is the difference between propositional logic and First-Order Logic?**
+
+Ans: Propositional logic represents complete statements, while First-Order Logic represents objects, properties, relations, variables and quantifiers.
+
+**Q60. What is the main objective of this experiment?**
+
+Ans: To implement propositional logic inference, evaluate logical expressions, verify inference rules and derive conclusions from a knowledge base.
