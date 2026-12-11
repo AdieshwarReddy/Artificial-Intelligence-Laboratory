@@ -1,3 +1,5 @@
+
+Dataset information
 =================================================================
 GAUSSIAN NAIVE BAYES CLASSIFICATION
 =================================================================
@@ -21,3 +23,46 @@ Class Distribution:
 setosa: 50
 versicolor: 50
 virginica: 50
+
+
+
+Training and testing split
+TRAINING AND TESTING SPLIT
+-------------------------------------------------------
+
+Training Samples: 120
+Testing Samples: 30
+
+Class-wise Distribution:
+
+setosa: Train=40, Test=10
+versicolor: Train=40, Test=10
+virginica: Train=40, Test=10
+
+
+Model verification
+MODEL VERIFICATION
+-------------------------------------------------------
+
+All 8 built-in assertions passed.
+
+Prediction Agreement: 100.00%
+
+Maximum Probability Difference:
+[Calculated during execution]
+
+Sample flower prediction
+============================================================
+SAMPLE FLOWER CLASSIFICATION
+============================================================
+
+sepal length (cm): 5.1
+sepal width (cm): 3.5
+petal length (cm): 1.4
+petal width (cm): 0.2
+
+From-Scratch Prediction: setosa
+Scikit-learn Prediction: setosa
+
+Estimated Class Probabilities:
+[Calculated during execution]
