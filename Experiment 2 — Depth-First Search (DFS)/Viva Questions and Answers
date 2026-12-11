@@ -1,0 +1,241 @@
+## Experiment 2: Depth-First Search
+
+**Q1. What is the full form of DFS?**
+
+Ans: Depth-First Search.
+
+**Q2. What is DFS?**
+
+Ans: A search algorithm that explores a branch as deeply as possible before backtracking.
+
+**Q3. Which category of AI search does DFS belong to?**
+
+Ans: Uninformed search.
+
+**Q4. Why is DFS an uninformed search algorithm?**
+
+Ans: It does not use heuristic information to guide exploration.
+
+**Q5. Which data structure is used in DFS?**
+
+Ans: A stack.
+
+**Q6. What is the full form of LIFO?**
+
+Ans: Last In, First Out.
+
+**Q7. Why does DFS use a stack?**
+
+Ans: To explore the most recently discovered branch before returning to earlier branches.
+
+**Q8. What is recursion?**
+
+Ans: A programming technique in which a function calls itself.
+
+**Q9. Can DFS be implemented recursively?**
+
+Ans: Yes. Recursive DFS uses the function call stack.
+
+**Q10. Can DFS be implemented without recursion?**
+
+Ans: Yes. An explicit stack can be used.
+
+**Q11. What is backtracking?**
+
+Ans: Returning to a previous state after completing or abandoning a branch.
+
+**Q12. What is a stack?**
+
+Ans: A linear data structure following the LIFO principle.
+
+**Q13. What is a push operation?**
+
+Ans: Adding an element to the top of a stack.
+
+**Q14. What is a pop operation?**
+
+Ans: Removing the top element from a stack.
+
+**Q15. What is a graph?**
+
+Ans: A collection of vertices and edges.
+
+**Q16. What is a vertex?**
+
+Ans: An individual node in a graph.
+
+**Q17. What is an edge?**
+
+Ans: A connection between two vertices.
+
+**Q18. What is an adjacency list?**
+
+Ans: A graph representation storing the neighbors of each vertex.
+
+**Q19. Which graph representation is used in this experiment?**
+
+Ans: An adjacency list implemented using a Python dictionary.
+
+**Q20. What is the purpose of the visited set?**
+
+Ans: To prevent repeated exploration of vertices.
+
+**Q21. Can DFS handle cyclic graphs?**
+
+Ans: Yes, when visited vertices are tracked.
+
+**Q22. What happens if DFS does not maintain a visited set?**
+
+Ans: It may repeatedly explore vertices and fail to terminate in cyclic graphs.
+
+**Q23. What is the time complexity of DFS using an adjacency list?**
+
+Ans: O(V + E).
+
+**Q24. What is the auxiliary space complexity of DFS?**
+
+Ans: O(V).
+
+**Q25. What is the time complexity of DFS using an adjacency matrix?**
+
+Ans: O(V squared) in the worst case.
+
+**Q26. What do V and E represent?**
+
+Ans: The number of vertices and edges respectively.
+
+**Q27. Is DFS complete?**
+
+Ans: Yes, for finite graphs when repeated states are handled correctly.
+
+**Q28. Is DFS complete in infinite state spaces?**
+
+Ans: Not necessarily. It may continue exploring an infinite branch.
+
+**Q29. Is DFS optimal?**
+
+Ans: No. It does not generally guarantee a minimum-cost solution.
+
+**Q30. Does DFS find the shortest path?**
+
+Ans: Not necessarily.
+
+**Q31. Which algorithm finds minimum-edge paths in unweighted graphs?**
+
+Ans: Breadth-First Search.
+
+**Q32. What is the main difference between BFS and DFS?**
+
+Ans: BFS explores level by level, while DFS explores branches deeply before backtracking.
+
+**Q33. Which data structure does BFS use?**
+
+Ans: A queue.
+
+**Q34. Which data structure does DFS use?**
+
+Ans: A stack.
+
+**Q35. What is a DFS tree?**
+
+Ans: A tree formed by recording the discovery edges during DFS.
+
+**Q36. What is the purpose of the parent dictionary?**
+
+Ans: To store each discovered vertex's predecessor and reconstruct DFS tree paths.
+
+**Q37. How is a DFS tree path reconstructed?**
+
+Ans: Follow parent references from the destination to the source and reverse the sequence.
+
+**Q38. Can DFS be applied to directed graphs?**
+
+Ans: Yes. It follows the directions of available edges.
+
+**Q39. Can DFS be applied to undirected graphs?**
+
+Ans: Yes.
+
+**Q40. Can DFS traverse disconnected graphs?**
+
+Ans: Yes, by starting additional traversals from unvisited vertices.
+
+**Q41. What is a connected component?**
+
+Ans: A maximal connected group of vertices in an undirected graph.
+
+**Q42. Can DFS identify connected components?**
+
+Ans: Yes. Repeated DFS traversals can identify connected components.
+
+**Q43. Can DFS detect cycles?**
+
+Ans: Yes, using appropriate additional tracking for directed or undirected graphs.
+
+**Q44. Can DFS be used for topological sorting?**
+
+Ans: Yes. Reverse DFS finishing order can produce a topological ordering of a directed acyclic graph.
+
+**Q45. What is a directed acyclic graph?**
+
+Ans: A directed graph containing no directed cycles.
+
+**Q46. What is a recursion base case?**
+
+Ans: A condition that prevents further recursive calls.
+
+**Q47. What causes recursive DFS to backtrack?**
+
+Ans: Completion of all available unvisited neighboring vertices.
+
+**Q48. What is a recursion limit?**
+
+Ans: A limit on recursive call depth imposed by the programming runtime.
+
+**Q49. What happens if Python's recursion limit is exceeded?**
+
+Ans: Python raises a RecursionError.
+
+**Q50. How can recursion depth problems be avoided in DFS?**
+
+Ans: By implementing DFS using an explicit stack.
+
+**Q51. What is an iterator in Python?**
+
+Ans: An object that provides successive elements from a collection.
+
+**Q52. Why are iterators used in the iterative DFS implementation?**
+
+Ans: To preserve the current position in each vertex's neighbor list and reproduce recursive DFS behavior.
+
+**Q53. What is StopIteration?**
+
+Ans: An exception indicating that an iterator has no remaining elements.
+
+**Q54. Does neighbor ordering affect DFS traversal?**
+
+Ans: Yes. Different neighbor orders can produce different DFS traversal trees.
+
+**Q55. What happens if the source and destination are the same?**
+
+Ans: The reconstructed path contains only the source and has zero edges.
+
+**Q56. What happens when the destination is unreachable?**
+
+Ans: It is not discovered, and no path is returned.
+
+**Q57. What are the applications of DFS?**
+
+Ans: Maze solving, cycle detection, connected components, topological sorting and backtracking.
+
+**Q58. What is the DFS traversal of the example graph starting from A?**
+
+Ans: A -> B -> D -> E -> G -> F -> C.
+
+**Q59. What is the DFS tree path from A to C in the example graph?**
+
+Ans: A -> B -> E -> G -> F -> C, containing five edges.
+
+**Q60. What is the main objective of this experiment?**
+
+Ans: To implement recursive and iterative DFS using Python and demonstrate graph traversal and path reconstruction.
