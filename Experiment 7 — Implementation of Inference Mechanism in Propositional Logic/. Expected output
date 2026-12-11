@@ -1,0 +1,120 @@
+Logical connectives
+
+
+=================================================================
+PROPOSITIONAL LOGIC INFERENCE MECHANISM
+=================================================================
+
+All 8 built-in assertions passed.
+
+=================================================================
+LOGICAL CONNECTIVES TRUTH TABLE
+=================================================================
+
+P         Q         NOT P     P AND Q   P OR Q    P -> Q    P <-> Q
+T         T         F         T         T         T         T
+T         F         F         F         T         F         F
+F         T         T         F         T         T         F
+F         F         T         F         F         T         T
+
+
+Modus Ponens
+
+
+=======================================================
+MODUS PONENS
+=======================================================
+
+Premises:
+ - P
+ - (P -> Q)
+
+Query: Q
+
+Total Models: 4
+Satisfying Models: 1
+Knowledge Base Consistent: True
+
+Result: Query is logically entailed.
+
+
+
+Modus Tollens
+
+=======================================================
+MODUS TOLLENS
+=======================================================
+
+Premises:
+ - (P -> Q)
+ - NOT Q
+
+Query: NOT P
+
+Total Models: 4
+Satisfying Models: 1
+Knowledge Base Consistent: True
+
+Result: Query is logically entailed.
+
+
+Invalid inference — Affirming the consequent
+=======================================================
+AFFIRMING THE CONSEQUENT
+=======================================================
+
+Premises:
+ - (P -> Q)
+ - Q
+
+Query: P
+
+Total Models: 4
+Satisfying Models: 2
+Knowledge Base Consistent: True
+
+Result: Query is not logically entailed.
+
+Counterexample: {'P': False, 'Q': True}
+
+
+Knowledge-based reasoning
+=======================================================
+KNOWLEDGE-BASED REASONING
+=======================================================
+
+P: It is raining.
+Q: The ground is wet.
+R: The ground is slippery.
+
+Knowledge Base Truth Table
+--------------------------------------------------
+
+P         Q         R         KB        Query
+T         T         T         T         T
+T         T         F         F         F
+T         F         T         F         T
+T         F         F         F         F
+F         T         T         F         T
+F         T         F         F         F
+F         F         T         F         T
+F         F         F         F         F
+
+=======================================================
+RAIN AND GROUND CONDITIONS
+=======================================================
+
+Premises:
+ - P
+ - (P -> Q)
+ - (Q -> R)
+
+Query: R
+
+Total Models: 8
+Satisfying Models: 1
+Knowledge Base Consistent: True
+
+Result: Query is logically entailed.
+
+Conclusion: The ground is slippery.
