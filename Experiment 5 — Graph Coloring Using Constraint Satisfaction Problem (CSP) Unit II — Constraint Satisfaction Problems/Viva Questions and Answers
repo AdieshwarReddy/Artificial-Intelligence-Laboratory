@@ -1,0 +1,241 @@
+## Experiment 5: Graph Coloring Using CSP
+
+**Q1. What is graph coloring?**
+
+Ans: Assigning colors to graph vertices such that no two adjacent vertices have the same color.
+
+**Q2. What is the full form of CSP?**
+
+Ans: Constraint Satisfaction Problem.
+
+**Q3. What is a Constraint Satisfaction Problem?**
+
+Ans: A problem involving variables, domains and constraints that must be satisfied.
+
+**Q4. What are the three components of CSP?**
+
+Ans: Variables, domains and constraints.
+
+**Q5. How is a CSP represented mathematically?**
+
+Ans: CSP = (X, D, C), where X represents variables, D represents domains and C represents constraints.
+
+**Q6. What are variables in graph coloring?**
+
+Ans: The vertices of the graph.
+
+**Q7. What are domains in graph coloring?**
+
+Ans: The available colors that can be assigned to each vertex.
+
+**Q8. What are constraints in graph coloring?**
+
+Ans: Conditions requiring adjacent vertices to have different colors.
+
+**Q9. What is a valid color assignment?**
+
+Ans: A complete assignment that satisfies every adjacency constraint.
+
+**Q10. What is a partial assignment?**
+
+Ans: An assignment in which only some variables have been assigned values.
+
+**Q11. What is a complete assignment?**
+
+Ans: An assignment in which every variable has been assigned a value.
+
+**Q12. What is a consistent assignment?**
+
+Ans: An assignment that does not violate any applicable constraints.
+
+**Q13. What is a CSP solution?**
+
+Ans: A complete and consistent assignment of values to variables.
+
+**Q14. What is backtracking?**
+
+Ans: A systematic search technique that reverses unsuccessful assignments and explores alternative choices.
+
+**Q15. Why is backtracking used in graph coloring?**
+
+Ans: To explore color assignments while rejecting choices that violate constraints.
+
+**Q16. What happens when a color assignment violates a constraint?**
+
+Ans: The assignment is rejected and another available color is considered.
+
+**Q17. What is the chromatic number of a graph?**
+
+Ans: The minimum number of colors required for proper vertex coloring.
+
+**Q18. How is the chromatic number represented?**
+
+Ans: Chi(G).
+
+**Q19. What is the chromatic number of a graph containing one vertex?**
+
+Ans: One.
+
+**Q20. What is the chromatic number of a nonempty graph without edges?**
+
+Ans: One.
+
+**Q21. What is the chromatic number of a triangle?**
+
+Ans: Three.
+
+**Q22. What is the chromatic number of a complete graph with N vertices?**
+
+Ans: N.
+
+**Q23. What is a complete graph?**
+
+Ans: A simple graph in which every pair of distinct vertices is connected by an edge.
+
+**Q24. What is a bipartite graph?**
+
+Ans: A graph whose vertices can be divided into two sets such that every edge connects vertices from different sets.
+
+**Q25. How many colors are sufficient for a bipartite graph?**
+
+Ans: At most two colors.
+
+**Q26. What is the chromatic number of a bipartite graph containing at least one edge?**
+
+Ans: Two.
+
+**Q27. What is the chromatic number of an even cycle?**
+
+Ans: Two.
+
+**Q28. What is the chromatic number of an odd cycle?**
+
+Ans: Three.
+
+**Q29. What is the full form of MRV?**
+
+Ans: Minimum Remaining Values.
+
+**Q30. What is the MRV heuristic?**
+
+Ans: A heuristic that selects the unassigned variable with the fewest legal remaining values.
+
+**Q31. Why is MRV useful?**
+
+Ans: It helps identify difficult variables and potential failures early in the search.
+
+**Q32. What is the degree heuristic?**
+
+Ans: A heuristic that prioritizes variables involved in the greatest number of constraints with other unassigned variables.
+
+**Q33. When is the degree heuristic used in this experiment?**
+
+Ans: To break ties between variables having the same number of legal remaining colors.
+
+**Q34. What is the full form of LCV?**
+
+Ans: Least Constraining Value.
+
+**Q35. What is the LCV heuristic?**
+
+Ans: A value-ordering heuristic that prioritizes values eliminating the fewest choices for neighboring variables.
+
+**Q36. What is the purpose of LCV?**
+
+Ans: To preserve flexibility for future variable assignments.
+
+**Q37. What is forward checking?**
+
+Ans: A constraint propagation technique that checks remaining legal values after an assignment.
+
+**Q38. What happens when forward checking detects an empty domain?**
+
+Ans: The current assignment is rejected and the algorithm backtracks.
+
+**Q39. What is constraint propagation?**
+
+Ans: Using constraints to reduce possible values in variable domains.
+
+**Q40. What is arc consistency?**
+
+Ans: A condition in which every value of one variable has a compatible value in the domain of a related variable.
+
+**Q41. Is full arc consistency implemented in this experiment?**
+
+Ans: No. This experiment uses forward checking and legal-domain computation.
+
+**Q42. What is the worst-case number of complete candidate assignments in graph coloring?**
+
+Ans: K^V, where K is the number of colors and V is the number of vertices.
+
+**Q43. Is general graph coloring computationally difficult?**
+
+Ans: Yes. Finding the chromatic number is NP-hard.
+
+**Q44. Is three-colorability NP-complete?**
+
+Ans: Yes.
+
+**Q45. Is two-colorability NP-complete?**
+
+Ans: No. It can be solved in polynomial time using bipartite graph checking.
+
+**Q46. Which graph representation is used in this experiment?**
+
+Ans: An adjacency list implemented using a Python dictionary.
+
+**Q47. What is the purpose of the is_safe() function?**
+
+Ans: To check whether assigning a particular color to a vertex conflicts with its assigned neighbors.
+
+**Q48. What is the purpose of the assignment dictionary?**
+
+Ans: To store the colors assigned to graph vertices.
+
+**Q49. What is the purpose of verify_coloring()?**
+
+Ans: To confirm that every vertex is assigned and all adjacent vertices have different colors.
+
+**Q50. Can a graph have multiple valid color assignments?**
+
+Ans: Yes. Different assignments may satisfy the same constraints.
+
+**Q51. Can a graph containing a self-loop be properly vertex-colored?**
+
+Ans: No. A self-loop would require a vertex to have a different color from itself.
+
+**Q52. Can graph coloring be applied to disconnected graphs?**
+
+Ans: Yes. Each connected component can be colored while satisfying its own constraints.
+
+**Q53. What is the chromatic number of a disconnected graph?**
+
+Ans: The maximum chromatic number among its connected components.
+
+**Q54. What are the applications of graph coloring?**
+
+Ans: Timetable scheduling, map coloring, register allocation, frequency assignment and resource allocation.
+
+**Q55. How is graph coloring used in examination scheduling?**
+
+Ans: Exams are represented as vertices, conflicts as edges and time slots as colors.
+
+**Q56. How is graph coloring used in compiler register allocation?**
+
+Ans: Variables with overlapping live ranges are connected by edges and assigned different registers where necessary.
+
+**Q57. Which Python library is used for graph visualization?**
+
+Ans: NetworkX together with Matplotlib.
+
+**Q58. How many vertices and edges are present in the example graph?**
+
+Ans: Five vertices and seven edges.
+
+**Q59. What is the chromatic number of the example graph?**
+
+Ans: Three, because it contains a triangle and has a valid three-color assignment.
+
+**Q60. What is the main objective of this experiment?**
+
+Ans: To solve Graph Coloring using CSP, backtracking, MRV, degree heuristic, LCV and forward checking while satisfying all adjacency constraints.
