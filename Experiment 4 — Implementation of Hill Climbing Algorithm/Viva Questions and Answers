@@ -1,0 +1,241 @@
+## Experiment 4: Hill Climbing Algorithm
+
+**Q1. What is Hill Climbing?**
+
+Ans: Hill Climbing is a local search algorithm that repeatedly moves to a neighboring state with a better objective value.
+
+**Q2. Which category of AI algorithms does Hill Climbing belong to?**
+
+Ans: Heuristic local search and optimization algorithms.
+
+**Q3. Why is it called Hill Climbing?**
+
+Ans: Its behavior resembles climbing a hill by repeatedly moving toward higher elevation.
+
+**Q4. What is local search?**
+
+Ans: A search technique that explores neighboring solutions instead of maintaining complete search paths.
+
+**Q5. What is optimization?**
+
+Ans: Finding a solution that maximizes or minimizes an objective function.
+
+**Q6. What is an objective function?**
+
+Ans: A mathematical function that measures the quality of a candidate solution.
+
+**Q7. What is the current state?**
+
+Ans: The candidate solution currently being evaluated.
+
+**Q8. What is an initial state?**
+
+Ans: The starting solution from which the search begins.
+
+**Q9. What is a neighboring state?**
+
+Ans: A state obtained by making a small modification to the current state.
+
+**Q10. What is a neighborhood?**
+
+Ans: The collection of states that can be reached from the current state through permitted modifications.
+
+**Q11. What is the basic principle of Hill Climbing?**
+
+Ans: Repeatedly move to an improving neighboring state until no further improvement is available.
+
+**Q12. When does Hill Climbing terminate?**
+
+Ans: When no improving neighbor exists or a specified stopping condition is reached.
+
+**Q13. Does Hill Climbing maintain a search tree?**
+
+Ans: Standard Hill Climbing does not maintain a complete search tree.
+
+**Q14. Does Hill Climbing require a priority queue?**
+
+Ans: No.
+
+**Q15. What is a local maximum?**
+
+Ans: A state whose objective value is at least as high as those of its immediate neighbors.
+
+**Q16. What is a global maximum?**
+
+Ans: A state with the highest objective value in the entire search space.
+
+**Q17. What is the difference between a local and global maximum?**
+
+Ans: A local maximum is best within its neighborhood, while a global maximum is best across the entire search space.
+
+**Q18. Does Hill Climbing always find the global maximum?**
+
+Ans: No. It may terminate at an inferior local maximum.
+
+**Q19. What is a plateau?**
+
+Ans: A region containing neighboring states with identical objective values.
+
+**Q20. Why are plateaus problematic?**
+
+Ans: A strict-improvement algorithm cannot move to equally valued neighboring states.
+
+**Q21. What is a ridge?**
+
+Ans: A region where reaching better solutions may require combinations of moves not directly available in the neighborhood.
+
+**Q22. What are the main limitations of Hill Climbing?**
+
+Ans: Local maxima, plateaus, ridges, initial-state sensitivity and lack of general global optimality guarantees.
+
+**Q23. What are the main types of Hill Climbing?**
+
+Ans: Simple, Steepest-Ascent, Stochastic and Random-Restart Hill Climbing.
+
+**Q24. What is Simple Hill Climbing?**
+
+Ans: A strategy that selects the first neighboring state providing an improvement.
+
+**Q25. What is Steepest-Ascent Hill Climbing?**
+
+Ans: A strategy that evaluates all available neighbors and selects the one providing the greatest improvement.
+
+**Q26. What is Stochastic Hill Climbing?**
+
+Ans: A strategy that randomly selects among improving neighboring states.
+
+**Q27. What is Random-Restart Hill Climbing?**
+
+Ans: Running Hill Climbing multiple times from different initial states and retaining the best solution found.
+
+**Q28. Why is Random-Restart Hill Climbing useful?**
+
+Ans: It can reduce the risk of remaining trapped in an inferior local maximum.
+
+**Q29. Does Random-Restart Hill Climbing guarantee a global optimum?**
+
+Ans: No. A finite number of random restarts does not guarantee global optimality for arbitrary problems.
+
+**Q30. What is the difference between Simple and Steepest-Ascent Hill Climbing?**
+
+Ans: Simple Hill Climbing selects the first improvement, while Steepest-Ascent selects the greatest available improvement.
+
+**Q31. What is a sideways move?**
+
+Ans: Moving to a neighboring state with the same objective value as the current state.
+
+**Q32. Are sideways moves permitted in this experiment?**
+
+Ans: No. Every successful move must strictly improve the objective value.
+
+**Q33. How can sideways moves help?**
+
+Ans: They may allow the search to move across a plateau and discover an improving state.
+
+**Q34. What is a disadvantage of unrestricted sideways moves?**
+
+Ans: They may cause repeated states or infinite movement across a plateau.
+
+**Q35. What is Simulated Annealing?**
+
+Ans: A probabilistic optimization algorithm that can accept worse solutions to escape local optima.
+
+**Q36. How does Simulated Annealing differ from Hill Climbing?**
+
+Ans: Simulated Annealing may accept worsening moves, while standard strict Hill Climbing accepts only improvements.
+
+**Q37. What is temperature in Simulated Annealing?**
+
+Ans: A parameter controlling the probability of accepting worsening moves.
+
+**Q38. Can Hill Climbing solve minimization problems?**
+
+Ans: Yes. It can select neighbors with lower objective values or maximize the negative objective function.
+
+**Q39. What is the time complexity of Steepest-Ascent Hill Climbing?**
+
+Ans: O(I * B), assuming constant-time objective evaluation, where I is the iteration limit and B is the number of neighbors.
+
+**Q40. What is the time complexity of Random-Restart Hill Climbing?**
+
+Ans: O(R * I * B), where R is the number of independent runs.
+
+**Q41. What is the auxiliary space complexity of basic Hill Climbing?**
+
+Ans: It can be constant with respect to the number of iterations when only the current state and best candidate are retained.
+
+**Q42. Why does this implementation require additional memory?**
+
+Ans: It stores search histories and restart results for analysis and visualization.
+
+**Q43. What is the first objective function used in this experiment?**
+
+Ans: f(x) = -x^2 + 10x + 25.
+
+**Q44. What is the search domain used in this experiment?**
+
+Ans: Integer states from -10 to 20.
+
+**Q45. What is the step size used in this experiment?**
+
+Ans: One unit.
+
+**Q46. How are neighboring states generated?**
+
+Ans: By considering x - 1 and x + 1 when they are within the search boundaries.
+
+**Q47. What is the global maximum state of the first objective function?**
+
+Ans: x = 5.
+
+**Q48. What is the maximum objective value of the first function?**
+
+Ans: 50.
+
+**Q49. What is the objective value at x = 0?**
+
+Ans: 25.
+
+**Q50. How many successful moves are required to reach x = 5 from x = 0?**
+
+Ans: Five moves with the configured unit step size.
+
+**Q51. What is the second objective function used in this experiment?**
+
+Ans: f(x) = max(20 - (x + 4)^2, 30 - (x - 5)^2).
+
+**Q52. What is the inferior local maximum of the second function?**
+
+Ans: x = -4 with objective value 20.
+
+**Q53. What is the global maximum of the second function?**
+
+Ans: x = 5 with objective value 30.
+
+**Q54. What happens when the second function is searched from x = -8?**
+
+Ans: The algorithm reaches x = -4 and terminates at the local maximum with value 20.
+
+**Q55. What is the purpose of a random seed?**
+
+Ans: To make pseudorandom selections reproducible under the same execution conditions.
+
+**Q56. Why is exhaustive search included in this experiment?**
+
+Ans: To verify the global maximum over the small finite integer search domain.
+
+**Q57. What is the difference between Hill Climbing and A*?**
+
+Ans: Hill Climbing improves a current solution locally, while A* explores a search frontier using actual and estimated path costs.
+
+**Q58. What are the applications of Hill Climbing?**
+
+Ans: Scheduling, resource allocation, feature selection, engineering optimization, route improvement and constraint satisfaction.
+
+**Q59. What are the advantages of Hill Climbing?**
+
+Ans: Simple implementation, relatively low memory requirements and efficient local improvement.
+
+**Q60. What is the main objective of this experiment?**
+
+Ans: To implement Hill Climbing and its variants, demonstrate objective-function optimization, understand local maxima and evaluate the usefulness of random restarts.
