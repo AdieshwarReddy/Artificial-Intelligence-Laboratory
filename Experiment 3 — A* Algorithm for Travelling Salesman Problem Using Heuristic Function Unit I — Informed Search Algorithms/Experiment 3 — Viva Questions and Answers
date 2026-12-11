@@ -1,0 +1,241 @@
+## Experiment 3: A* Algorithm and Travelling Salesman Problem
+
+**Q1. What is the A* algorithm?**
+
+Ans: A* is an informed search algorithm that uses actual path cost and estimated remaining cost to find a solution.
+
+**Q2. Which category of search does A* belong to?**
+
+Ans: Informed or heuristic search.
+
+**Q3. What is the evaluation function of A*?**
+
+Ans: f(n) = g(n) + h(n).
+
+**Q4. What does g(n) represent?**
+
+Ans: The actual cost of reaching state n from the initial state.
+
+**Q5. What does h(n) represent?**
+
+Ans: The estimated remaining cost from state n to a goal.
+
+**Q6. What does f(n) represent?**
+
+Ans: The estimated total solution cost through state n.
+
+**Q7. What is a heuristic function?**
+
+Ans: A function that estimates the remaining cost or effort required to reach a goal.
+
+**Q8. What is an admissible heuristic?**
+
+Ans: A heuristic that never overestimates the true minimum remaining cost.
+
+**Q9. What is a consistent heuristic?**
+
+Ans: A heuristic satisfying h(n) <= c(n,n') + h(n') for every transition, with zero value at goal states.
+
+**Q10. Is A* optimal?**
+
+Ans: Yes, under appropriate conditions, including admissible heuristics and correct handling of improved state costs.
+
+**Q11. Is A* complete?**
+
+Ans: Yes, under suitable conditions such as finite search spaces and correct state handling.
+
+**Q12. Which data structure is used in A*?**
+
+Ans: A priority queue.
+
+**Q13. What is a priority queue?**
+
+Ans: A data structure that retrieves elements according to their assigned priorities.
+
+**Q14. Which Python module implements a min-heap?**
+
+Ans: The heapq module.
+
+**Q15. What is a min-heap?**
+
+Ans: A heap in which the smallest element is available at the root.
+
+**Q16. What is the purpose of heappush()?**
+
+Ans: To insert an element into a heap while maintaining the heap property.
+
+**Q17. What is the purpose of heappop()?**
+
+Ans: To remove and return the smallest heap element.
+
+**Q18. What happens when h(n) is zero for every state?**
+
+Ans: A* behaves like uniform cost search.
+
+**Q19. What happens when only h(n) is used?**
+
+Ans: The algorithm becomes greedy best-first search.
+
+**Q20. What is the difference between A* and greedy best-first search?**
+
+Ans: A* considers both actual and estimated costs, while greedy best-first search considers only estimated remaining cost.
+
+**Q21. What is the full form of TSP?**
+
+Ans: Travelling Salesman Problem.
+
+**Q22. What is the Travelling Salesman Problem?**
+
+Ans: Finding a minimum-cost tour that visits every city exactly once and returns to the starting city.
+
+**Q23. What type of problem is TSP?**
+
+Ans: A combinatorial optimization problem.
+
+**Q24. Is TSP NP-hard?**
+
+Ans: Yes. The optimization version of TSP is NP-hard.
+
+**Q25. Is the decision version of TSP NP-complete?**
+
+Ans: Yes, for the standard decision formulation with appropriately encoded edge weights.
+
+**Q26. What is a Hamiltonian cycle?**
+
+Ans: A cycle that visits every vertex exactly once before returning to its starting vertex.
+
+**Q27. How is TSP related to a Hamiltonian cycle?**
+
+Ans: TSP seeks a minimum-cost Hamiltonian cycle in a weighted graph.
+
+**Q28. What is a distance matrix?**
+
+Ans: A matrix containing travelling costs between pairs of cities.
+
+**Q29. What is symmetric TSP?**
+
+Ans: A TSP variant in which travelling cost from city i to city j equals the cost from city j to city i.
+
+**Q30. What is asymmetric TSP?**
+
+Ans: A TSP variant in which travelling costs may differ depending on direction.
+
+**Q31. What is the initial state in this experiment?**
+
+Ans: The starting city with only that city marked as visited and an actual cost of zero.
+
+**Q32. What is the goal state?**
+
+Ans: A state in which all cities have been visited and the salesman has returned to the starting city.
+
+**Q33. What is a state space?**
+
+Ans: The collection of possible configurations that may be explored during problem solving.
+
+**Q34. How is a state represented in this experiment?**
+
+Ans: Using the current city and a bitmask representing visited cities.
+
+**Q35. What is a bitmask?**
+
+Ans: An integer whose binary bits represent membership or status information.
+
+**Q36. Why is a bitmask used in TSP?**
+
+Ans: To represent visited-city subsets compactly and perform efficient membership operations.
+
+**Q37. What does 1 << i represent?**
+
+Ans: An integer with the bit at position i set to one.
+
+**Q38. What does (1 << n) - 1 represent?**
+
+Ans: A bitmask containing n set bits, representing all cities as visited.
+
+**Q39. What is the full form of MST?**
+
+Ans: Minimum Spanning Tree.
+
+**Q40. What is a minimum spanning tree?**
+
+Ans: A tree connecting all vertices of a weighted undirected graph with minimum total edge weight.
+
+**Q41. Which algorithm calculates the MST in this experiment?**
+
+Ans: Prim's algorithm.
+
+**Q42. Why is MST used as a heuristic?**
+
+Ans: It provides a lower bound on the cost of connecting the remaining unvisited cities.
+
+**Q43. What is the heuristic formula used in this experiment?**
+
+Ans: MST cost of unvisited cities plus the minimum entry cost and minimum return cost.
+
+**Q44. Why is the MST-based heuristic admissible here?**
+
+Ans: Every valid remaining tour must connect the unvisited cities, reach them from the current city and return to the starting city.
+
+**Q45. What is the heuristic when no unvisited cities remain?**
+
+Ans: The travelling cost from the current city back to the starting city.
+
+**Q46. What is the heuristic value at the goal state?**
+
+Ans: Zero.
+
+**Q47. What is the purpose of lru_cache?**
+
+Ans: To store previously calculated function results and avoid repeated calculations.
+
+**Q48. Why are MST costs cached?**
+
+Ans: Different search states may contain identical unvisited-city subsets.
+
+**Q49. What is the purpose of the best_cost dictionary?**
+
+Ans: To record the lowest known actual cost for each search state.
+
+**Q50. Why are outdated priority queue entries ignored?**
+
+Ans: A better path to the same state may have been discovered after an earlier entry was inserted.
+
+**Q51. What is an expanded state?**
+
+Ans: A selected search state processed by the algorithm.
+
+**Q52. What is a generated state?**
+
+Ans: A search state produced and inserted into the search frontier in this implementation.
+
+**Q53. How many ordered tours exist for N cities with a fixed starting city?**
+
+Ans: (N - 1)! possible ordered tours.
+
+**Q54. How many distinct tours exist in symmetric TSP when reverse tours are considered equivalent?**
+
+Ans: (N - 1)! / 2 for N >= 3.
+
+**Q55. What is the maximum number of distinct current-city and visited-subset states?**
+
+Ans: O(N * 2^N).
+
+**Q56. Does A* eliminate the exponential complexity of TSP?**
+
+Ans: No. Heuristic guidance may reduce practical exploration, but the worst-case complexity remains exponential.
+
+**Q57. What are applications of TSP?**
+
+Ans: Delivery routing, logistics, manufacturing, transportation, robot planning and tour optimization.
+
+**Q58. What is the initial heuristic value for the example graph?**
+
+Ans: 75 units.
+
+**Q59. What is an optimal tour for the example graph?**
+
+Ans: A -> B -> D -> C -> A.
+
+**Q60. What is the minimum travelling cost in the example?**
+
+Ans: 80 units, calculated as 10 + 25 + 30 + 15.
