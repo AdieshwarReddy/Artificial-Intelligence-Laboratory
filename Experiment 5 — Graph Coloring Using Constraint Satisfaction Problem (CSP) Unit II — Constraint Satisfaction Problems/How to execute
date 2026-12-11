@@ -1,0 +1,112 @@
+Install the required libraries.
+pip install networkx matplotlib
+
+
+Both libraries are already included in the root requirements.txt provided earlier.
+cd 05_Graph_Coloring_CSP
+
+python GraphColoring.py
+
+
+. Sample input
+Enter your choice: 1
+
+Enter number of available colors: 3
+
+
+. Expected output
+=======================================================
+GRAPH COLORING USING CSP
+=======================================================
+
+1. Use Example Graph
+2. Create Custom Graph
+3. Exit
+
+Enter your choice: 1
+
+Graph Adjacency List
+----------------------------------------
+A: B, C
+B: A, C, D
+C: A, B, D, E
+D: B, C, E
+E: C, D
+
+Number of Vertices: 5
+Number of Edges: 7
+
+Enter number of available colors: 3
+
+==================================================
+BASIC BACKTRACKING
+==================================================
+
+Available Colors: 3
+
+Color Assignment
+------------------------------
+A: Red
+B: Green
+C: Blue
+D: Red
+E: Green
+
+Colors Used: 3
+Valid Coloring: True
+
+Search Statistics
+------------------------------
+Recursive Calls: 6
+Assignments Tried: 5
+Backtracks: 0
+Forward Prunes: 0
+
+==================================================
+OPTIMIZED CSP
+==================================================
+
+Available Colors: 3
+
+Color Assignment
+------------------------------
+A: Blue
+B: Green
+C: Red
+D: Blue
+E: Green
+
+Colors Used: 3
+Valid Coloring: True
+
+Search Statistics
+------------------------------
+Recursive Calls: 6
+Assignments Tried: 5
+Backtracks: 0
+Forward Prunes: 0
+
+==================================================
+CHROMATIC NUMBER SEARCH
+==================================================
+
+1 color(s): No solution
+2 color(s): No solution
+3 color(s): Solution found
+
+Chromatic Number: 3
+
+Minimum Color Assignment
+
+A: Blue
+B: Green
+C: Red
+D: Blue
+E: Green
+
+Valid Coloring: True
+
+Output files saved in: .../outputs
+
+
+Both algorithms find valid solutions. Different color assignments are acceptable because the color labels themselves do not affect the constraints.
