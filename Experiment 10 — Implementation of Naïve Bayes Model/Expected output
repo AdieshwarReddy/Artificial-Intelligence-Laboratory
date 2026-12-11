@@ -1,0 +1,23 @@
+=================================================================
+GAUSSIAN NAIVE BAYES CLASSIFICATION
+=================================================================
+
+DATASET INFORMATION
+-------------------------------------------------------
+
+Dataset: Iris
+Total Samples: 150
+Number of Features: 4
+Number of Classes: 3
+Missing Values: 0
+
+Input Features:
+1. sepal length (cm)
+2. sepal width (cm)
+3. petal length (cm)
+4. petal width (cm)
+
+Class Distribution:
+setosa: 50
+versicolor: 50
+virginica: 50
