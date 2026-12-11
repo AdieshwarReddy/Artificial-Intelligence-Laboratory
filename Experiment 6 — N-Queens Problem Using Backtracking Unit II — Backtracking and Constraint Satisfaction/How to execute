@@ -1,0 +1,7 @@
+Install Matplotlib if it is not already installed.
+pip install matplotlib
+
+
+Navigate to the experiment folder.
+cd 06_N_Queens_Backtracking
+python NQueens.py
