@@ -1,0 +1,43 @@
+==================================================
+A* TRAVELLING SALESMAN PROBLEM
+==================================================
+
+1. Use Example Distance Matrix
+2. Create Custom Distance Matrix
+3. Exit
+
+Enter your choice: 1
+
+Distance Matrix
+--------------------------------------------------
+    City       A       B       C       D
+       A       0      10      15      20
+       B      10       0      35      25
+       C      15      35       0      30
+       D      20      25      30       0
+
+Available Cities: A, B, C, D
+
+Enter starting city: A
+
+Initial Heuristic Value: 75
+
+==================================================
+A* TSP FINAL RESULTS
+==================================================
+
+Optimal Tour: A -> B -> D -> C -> A
+
+Minimum Travelling Cost: 80
+
+Individual Travelling Costs
+----------------------------------------
+A -> B = 10
+B -> D = 25
+D -> C = 30
+C -> A = 15
+
+Verification
+----------------------------------------
+Valid Tour: True
+Cost Verified: True
